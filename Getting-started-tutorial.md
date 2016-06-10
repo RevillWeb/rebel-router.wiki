@@ -173,7 +173,28 @@ In our simple app we need some way so the user can navigate to the three pages w
 
 Notice that we included the [webcomponentsjs](https://github.com/webcomponents/webcomponentsjs) pollyfills to support older browsers and also a `bundle.js` file which we haven't created yet.
 
-##Bundling the application
+## 6. Bundling the application
 
-Before our little app will run in todays browsers we need to bundle and transpile our code. Thanks to the webpack configuration file we added earlier all we need to do is run the following command from the terminal within the project directory.
+Before our little app will run in today's browsers we need to bundle and transpile our code. Thanks to the webpack configuration file we added earlier all we need to do is run the following command from the terminal within the project directory.
+
+<div align="center">
+<img src="http://i.imgur.com/llJRHDo.png" alt="webpack" />
+</div>
+
+Webpack will then bundle and transpile all our code using babel into the `dist/bundle.js` file - **and we are ready to go!**
+
+## 7. Running the application
+
+We can now run this application form a web server. If you don't already have the means to do that you can install the http-server node module with `npm install http-server` and then serve our app from the root of the project director by running `http-server`.
+
+<div align="center">
+<img src="http://i.imgur.com/lyfJruu.png" alt="HTTP Server" />
+</div>
+
+This will give you a URL and port to navigate to in your browser and there you should see your little app running with the ability to navigate to the three pages we created.
+
+<div align="center">
+<img src="http://i.imgur.com/7FfyGfV.gifv" alt="Complete!" />
+</div>
+
 
