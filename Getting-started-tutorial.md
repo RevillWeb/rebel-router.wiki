@@ -61,17 +61,7 @@ Open your project directory in your favourite IDE and lets start to build our ap
 
 ![](http://i.imgur.com/DluAa1S.png)
 
-So we don't have to remember complicated commands to run when we want to package our application we can add a few config files to our project now. Create a blank file called `.babelrc` and add the following contents.
-
-```javascript
-{
-  "presets": ["es2015"]
-}
-```
-
-This will tell babel to use its es2015 preset which will allow it to transpile all our code to ES5 so it can run in today's browsers.
-
-Next, create a blank file called `webpack.config.js` and add the following contents.
+So we don't have to remember complicated commands to run when we want to package our application we can add a few config files to our project now. Create a blank file called `.babelrc` and add the following contents. Create a blank file called `webpack.config.js` and add the following contents.
 
 ```javascript
 module.exports = {
@@ -95,3 +85,15 @@ module.exports = {
 };
 
 ```
+
+Next we need to create a `src` directory a `dist` directory and a blank `index.html` file within the root of our project folder. Then within the `src` directory create a blank `index.js` file.
+
+![](http://i.imgur.com/3S4ylyL.png)
+
+## Creating your pages
+
+We are going to have three pages in our app. A home, about and contact page. Under the `src` directory create a sub-directory called `pages` and within this create a separate JS file for each page - home.js, about.js and contact.js.
+
+![](http://i.imgur.com/b8ZVo6K.png)
+
+
