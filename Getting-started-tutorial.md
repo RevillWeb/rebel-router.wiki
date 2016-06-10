@@ -96,7 +96,7 @@ Next we need to create a `src` directory a `dist` directory and a blank `index.h
 <img src="http://i.imgur.com/3S4ylyL.png" alt="File structure" />
 </div>
 
-## Creating your pages
+## 3. Creating your pages
 
 We are going to have three pages in our app. A home, about and contact page. Under the `src` directory create a sub-directory called `pages` and within this create a separate JS file for each page - home.js, about.js and contact.js.
 
@@ -118,7 +118,7 @@ Notice the `export` keyword, this will allow us to use the ES2015 module feature
 
 Repeat this process for `about.js` and `contact.js` changing the class names appropriately (i.e. AboutPage & ContactPage).
 
-##Configure the router
+## 4. Configure the router
 
 Now we have three pages (or views) we can set-up the router to display these pages depending on what URL the user goes to.
 
@@ -129,7 +129,7 @@ Within the `index.js` file add the following code.
 import {RebelRouter} from '../node_modules/rebel-router/src/rebel-router.js';
 //Our pages
 import {HomePage} from './pages/home.js';
-import {AboutPage} from './pages/about.`js';
+import {AboutPage} from './pages/about.js';
 import {ContactPage} from './pages/contact.js';
 
 let MainRouter = new RebelRouter("main-router");
@@ -147,4 +147,33 @@ With the new instance of the router we use the `.add()` method to configure a UR
 
 All we need to do to finish this application is add some markup to our `index.html` page.
 
-##
+## 5. Writing the HTML
+
+In our simple app we need some way so the user can navigate to the three pages we have just created. We also need to tell the rebel-router where to render the instance we have just created and configure. To do all this add the following code to `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>rebel-router simple example</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/0.7.22/webcomponents.min.js"></script>
+    <script src="dist/bundle.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="#/">Home</a> | <a href="#/about">About</a> | <a href="#/contact">Contact</a>
+    </nav>
+    <main>
+        <rebel-router name="main-router"></rebel-router>
+    </main>
+</body>
+</html>
+```
+
+Notice that we included the [webcomponentsjs](https://github.com/webcomponents/webcomponentsjs) pollyfills to support older browsers and also a `bundle.js` file which we haven't created yet.
+
+##Bundling the application
+
+Before our little app will run in todays browsers we need to bundle and transpile our code. Thanks to the webpack configuration file we added earlier all we need to do is run the following command from the terminal within the project directory.
+
