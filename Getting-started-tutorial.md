@@ -104,3 +104,47 @@ We are going to have three pages in our app. A home, about and contact page. Und
 <img src="http://i.imgur.com/b8ZVo6K.png" alt="Pages" />
 </div>
 
+Each page is going to be its own web component. This means we create a re-usable and portable component that contains the styles, markup and controller code for each of our pages. Add the following code to the `home.js` file.
+
+```javascript
+export class HomePage extends HTMLElement {
+    attachedCallback() {
+        this.innerHTML = `<p>This is the home page.</p>`;
+    }
+}
+```
+
+Notice the `export` keyword, this will allow us to use the ES2015 module feature and import this class when we want to use it with the router.
+
+Repeat this process for `about.js` and `contact.js` changing the class names appropriately (i.e. AboutPage & ContactPage).
+
+##Configure the router
+
+Now we have three pages (or views) we can set-up the router to display these pages depending on what URL the user goes to.
+
+Within the `index.js` file add the following code.
+
+```javascript
+//The router
+import {RebelRouter} from '../node_modules/rebel-router/src/rebel-router.js';
+//Our pages
+import {HomePage} from './pages/home.js';
+import {AboutPage} from './pages/about.`js';
+import {ContactPage} from './pages/contact.js';
+
+let MainRouter = new RebelRouter("main-router");
+MainRouter
+    .add("/about", AboutPage)
+    .add("/contact", ContactPage)
+    .setDefault(HomePage);
+```
+
+The above code will first of all import the router from within node modules for use in our application. It will then import the three pages we have just created.
+
+After this we create a new instance of the router and give it a unique name in this case `main-router`. Not that the name must be a valid element (i.e. contain a hyphen).
+
+With the new instance of the router we use the `.add()` method to configure a URL route and provide the router with out page classes. We use the `.setDefault()` method and provide the HomePage class to be the fallback route.
+
+All we need to do to finish this application is add some markup to our `index.html` page.
+
+##
