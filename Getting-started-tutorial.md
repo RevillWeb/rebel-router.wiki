@@ -194,7 +194,7 @@ We can now run this application form a web server. If you don't already have the
 This will give you a URL and port to navigate to in your browser and there you should see your little app running with the ability to navigate to the three pages we created.
 
 <div align="center">
-<img src="http://i.imgur.com/7FfyGfV.gifv" alt="Complete!" />
+<img src="http://i.imgur.com/7FfyGfV.gif" alt="Complete!" />
 </div>
 
 
