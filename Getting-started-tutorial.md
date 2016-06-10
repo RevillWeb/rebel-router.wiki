@@ -10,7 +10,9 @@ Because the rebel-router is designed for ultra-modern applications and is writte
 
 First of all create your project in an empty directory called "simple-example". Have a terminal window open at this directory ready for subsequent steps.
 
-![](http://i.imgur.com/WlrAL3p.png)
+<div align="center">
+<img src="http://i.imgur.com/WlrAL3p.png" alt="terminal window" />
+</div>
 
 ##npm
 
